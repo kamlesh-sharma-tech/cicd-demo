@@ -1,0 +1,34 @@
+
+name: Java CI Pipeline
+
+# Trigger pipeline when code is pushed
+# or a pull request is created against main
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Java Application
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2. Install Java 17
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # 3. Build and test application
+      - name: Build with Maven
+        run: mvn clean verify
